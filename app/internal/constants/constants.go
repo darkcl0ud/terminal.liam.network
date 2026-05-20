@@ -35,12 +35,16 @@ type styles struct {
 	Error          lipgloss.Style
 }
 
-var Styles = styles{
-	Title:          lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color(AppColors.Primary)),
-	SecondaryTitle: lipgloss.NewStyle().Bold(true),
-	Selected:       lipgloss.NewStyle().Foreground(lipgloss.Color(AppColors.Primary)).Bold(true),
-	Dim:            lipgloss.NewStyle().Foreground(lipgloss.Color(AppColors.Tertiary)),
-	Error:          lipgloss.NewStyle().Foreground(lipgloss.Color(AppColors.Error)),
+var Styles styles
+
+func BuildStyles() {
+	Styles = styles{
+		Title:          lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color(AppColors.Primary)),
+		SecondaryTitle: lipgloss.NewStyle().Bold(true),
+		Selected:       lipgloss.NewStyle().Foreground(lipgloss.Color(AppColors.Primary)).Bold(true),
+		Dim:            lipgloss.NewStyle().Foreground(lipgloss.Color(AppColors.Tertiary)),
+		Error:          lipgloss.NewStyle().Foreground(lipgloss.Color(AppColors.Error)),
+	}
 }
 
 var QuitKey = key.NewBinding(

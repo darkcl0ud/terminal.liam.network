@@ -7,6 +7,8 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/ssh"
+	bm "github.com/charmbracelet/wish/bubbletea"
+	"github.com/muesli/termenv"
 
 	"terminal.liam.network/internal/constants"
 	"terminal.liam.network/internal/pages/article"
@@ -190,5 +192,10 @@ func (m rootModel) View() string {
 }
 
 func TeaHandler(s ssh.Session) (tea.Model, []tea.ProgramOption) {
+	renderer := bm.MakeRenderer(s)
+	lipgloss.SetDefaultRenderer(renderer)
+	lipgloss.SetColorProfile(termenv.TrueColor)
+	constants.BuildStyles()
+
 	return newRootModel(), []tea.ProgramOption{tea.WithAltScreen()}
 }

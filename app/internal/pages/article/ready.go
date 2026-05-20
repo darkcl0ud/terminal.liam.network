@@ -8,6 +8,7 @@ import (
 	"github.com/charmbracelet/bubbles/key"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/glamour"
+	"github.com/muesli/termenv"
 	"terminal.liam.network/internal/constants"
 	"terminal.liam.network/internal/messages"
 	"terminal.liam.network/internal/tools"
@@ -39,11 +40,21 @@ func (m Model) viewReady() string {
 		b.WriteString(constants.Styles.Dim.Render(date) + "\n")
 		b.WriteString(m.article.Summary)
 		b.WriteString("\n\n")
-		articleString, err := glamour.RenderBytes(m.article.Content, "auto")
+		renderer, err := glamour.NewTermRenderer(
+			glamour.WithStandardStyle("dark"),
+			glamour.WithColorProfile(termenv.TrueColor),
+			glamour.WithWordWrap(0),
+		)
 		if err != nil {
 			log.Println(err.Error())
+			b.WriteString(constants.Styles.Dim.Render("unable to render content") + "\n")
+		} else {
+			articleString, err := renderer.RenderBytes(m.article.Content)
+			if err != nil {
+				log.Println(err.Error())
+			}
+			b.Write(articleString)
 		}
-		b.Write(articleString)
 	}
 
 	b.WriteString("\n" + constants.Styles.Dim.Render(
