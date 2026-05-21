@@ -3,12 +3,10 @@ package root
 import (
 	"strings"
 
-	"github.com/charmbracelet/bubbles/viewport"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/bubbles/v2/viewport"
+	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/ssh"
-	bm "github.com/charmbracelet/wish/bubbletea"
-	"github.com/muesli/termenv"
 
 	"terminal.liam.network/internal/constants"
 	"terminal.liam.network/internal/pages/article"
@@ -109,11 +107,11 @@ func (m rootModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.termWidth = msg.Width
 		m.termHeight = msg.Height
 		if !m.ready {
-			m.viewport = viewport.New(m.width, m.height)
+			m.viewport = viewport.New(viewport.WithHeight(m.height), viewport.WithWidth(m.width))
 			m.ready = true
 		} else {
-			m.viewport.Width = m.width
-			m.viewport.Height = m.height
+			m.viewport.SetWidth(m.width)
+			m.viewport.SetHeight(m.height)
 		}
 
 		m.viewport.SetContent(m.renderActivePage())
@@ -174,9 +172,9 @@ func (m rootModel) renderActivePage() string {
 	return b.String()
 }
 
-func (m rootModel) View() string {
+func (m rootModel) View() tea.View {
 	if !m.ready {
-		return constants.Styles.Dim.Render("Loading...")
+		return tea.View{Content: constants.Styles.Dim.Render("Loading..."), AltScreen: true}
 	}
 
 	renderedView := lipgloss.NewStyle().
@@ -184,18 +182,17 @@ func (m rootModel) View() string {
 		BorderForeground(lipgloss.Color(constants.AppColors.Primary)). // pick any color
 		Render(m.viewport.View())
 
-	return lipgloss.Place(
-		m.termWidth, m.termHeight,
-		lipgloss.Center, lipgloss.Center,
-		renderedView,
-	)
+	return tea.View{
+		Content: lipgloss.Place(
+			m.termWidth, m.termHeight,
+			lipgloss.Center, lipgloss.Center,
+			renderedView),
+		AltScreen: true,
+	}
 }
 
 func TeaHandler(s ssh.Session) (tea.Model, []tea.ProgramOption) {
-	renderer := bm.MakeRenderer(s)
-	lipgloss.SetDefaultRenderer(renderer)
-	lipgloss.SetColorProfile(termenv.TrueColor)
 	constants.BuildStyles()
 
-	return newRootModel(), []tea.ProgramOption{tea.WithAltScreen()}
+	return newRootModel(), []tea.ProgramOption{}
 }

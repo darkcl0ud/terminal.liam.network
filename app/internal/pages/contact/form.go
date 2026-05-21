@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/charmbracelet/bubbles/key"
-	"github.com/charmbracelet/bubbles/textinput"
-	tea "github.com/charmbracelet/bubbletea"
+	"charm.land/bubbles/v2/key"
+	"charm.land/bubbles/v2/textinput"
+	tea "charm.land/bubbletea/v2"
 	"terminal.liam.network/internal/constants"
 	"terminal.liam.network/internal/messages"
 	"terminal.liam.network/internal/validation"
@@ -16,6 +16,7 @@ type field struct {
 	input      textinput.Model
 	validation string
 	err        error
+	prompt     string
 }
 
 func (m *Model) refocus() {
@@ -79,8 +80,9 @@ func (m Model) viewForm() string {
 	b.WriteString("\n" + constants.Styles.Title.Render("Get In Touch") + "\n\n")
 
 	for _, f := range m.fields {
+		b.WriteString(constants.Styles.Dim.Render(f.prompt) + "\n")
 		b.WriteString(f.input.View())
-		b.WriteString("\n")
+		b.WriteString("\n\n")
 		if f.err != nil {
 			var errorMessage string
 			switch m.cursor {
@@ -91,7 +93,7 @@ func (m Model) viewForm() string {
 			case cursorMessages:
 				errorMessage = "Message must be 10-128 characters long and contain only letters, numbers, spaces, and these special characters .,-'"
 			}
-			b.WriteString("  " + constants.Styles.Error.Render(errorMessage) + "\n")
+			b.WriteString(constants.Styles.Error.Render(errorMessage) + "\n\n")
 		}
 	}
 	b.WriteString("\n" + constants.Styles.Dim.Render(

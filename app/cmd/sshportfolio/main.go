@@ -10,11 +10,11 @@ import (
 	"syscall"
 	"time"
 
+	"charm.land/wish/v2"
+	"charm.land/wish/v2/activeterm"
+	bm "charm.land/wish/v2/bubbletea"
+	lm "charm.land/wish/v2/logging"
 	"github.com/charmbracelet/ssh"
-	"github.com/charmbracelet/wish"
-	bm "github.com/charmbracelet/wish/bubbletea"
-	"github.com/charmbracelet/wish/activeterm"
-	lm "github.com/charmbracelet/wish/logging"
 	"terminal.liam.network/internal/pages/root"
 )
 

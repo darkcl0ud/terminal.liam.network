@@ -1,8 +1,8 @@
 package constants
 
 import (
-	"github.com/charmbracelet/bubbles/key"
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/bubbles/v2/key"
+	"charm.land/lipgloss/v2"
 )
 
 const (
@@ -24,7 +24,7 @@ var AppColors = colors{
 	Primary:   "#00F5FF",
 	Secondary: "#000000",
 	Tertiary:  "#4A9CA0",
-	Error:     "#D92243",
+	Error:     "#EC644B",
 }
 
 type styles struct {

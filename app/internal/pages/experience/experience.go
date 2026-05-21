@@ -9,8 +9,8 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/charmbracelet/bubbles/key"
-	tea "github.com/charmbracelet/bubbletea"
+	"charm.land/bubbles/v2/key"
+	tea "charm.land/bubbletea/v2"
 
 	"terminal.liam.network/internal/constants"
 	"terminal.liam.network/internal/types"

@@ -3,7 +3,7 @@ package articles
 import (
 	"strings"
 
-	tea "github.com/charmbracelet/bubbletea"
+	tea "charm.land/bubbletea/v2"
 	"terminal.liam.network/internal/constants"
 )
 

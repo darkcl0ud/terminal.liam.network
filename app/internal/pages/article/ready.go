@@ -5,10 +5,9 @@ import (
 	"log"
 	"strings"
 
-	"github.com/charmbracelet/bubbles/key"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/glamour"
-	"github.com/muesli/termenv"
+	"charm.land/bubbles/v2/key"
+	tea "charm.land/bubbletea/v2"
+	"charm.land/glamour/v2"
 	"terminal.liam.network/internal/constants"
 	"terminal.liam.network/internal/messages"
 	"terminal.liam.network/internal/tools"
@@ -42,7 +41,6 @@ func (m Model) viewReady() string {
 		b.WriteString("\n\n")
 		renderer, err := glamour.NewTermRenderer(
 			glamour.WithStandardStyle("dark"),
-			glamour.WithColorProfile(termenv.TrueColor),
 			glamour.WithWordWrap(0),
 		)
 		if err != nil {

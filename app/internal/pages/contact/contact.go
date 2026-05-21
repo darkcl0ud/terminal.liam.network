@@ -8,9 +8,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/charmbracelet/bubbles/key"
-	"github.com/charmbracelet/bubbles/textinput"
-	tea "github.com/charmbracelet/bubbletea"
+	"charm.land/bubbles/v2/key"
+	"charm.land/bubbles/v2/textinput"
+	tea "charm.land/bubbletea/v2"
 
 	"terminal.liam.network/internal/constants"
 	"terminal.liam.network/internal/types"
@@ -85,13 +85,13 @@ func New() Model {
 	return Model{cursor: 0, fields: []field{name, email, message}, phase: phaseForm}
 }
 
-func newField(placeholder, prompt string, charLimit int, validation string) field {
+func newField(placeholder string, prompt string, charLimit int, validation string) field {
 	ti := textinput.New()
-	ti.Placeholder = placeholder + "\n\n"
-	ti.Prompt = prompt + "\n"
+	ti.Placeholder = placeholder
+	ti.Prompt = ""
 	ti.CharLimit = charLimit
-	ti.Width = 50
-	return field{input: ti, validation: validation}
+	ti.SetWidth(50)
+	return field{input: ti, validation: validation, prompt: prompt}
 }
 
 func (m *Model) clearFields() {
