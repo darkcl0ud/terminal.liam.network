@@ -1,0 +1,24 @@
+networks:
+  terminal-network:
+    driver: bridge
+    internal: false
+    name: terminal-network
+    ipam:
+      config:
+        - subnet: 192.168.0.0/24
+services:
+  bubbletea:
+    container_name: bubbletea-app
+    image: terminal.liam.network
+    mem_limit: 256mb
+    ports:
+      - 23234:23234
+    networks:
+      terminal-network:
+    restart: always
+    extra_hosts:
+      - host.docker.internal:0.0.0.0 # Removes auto addition for Docker Desktop
+    volumes:
+      - app:/app/.ssh
+volumes:
+  app: {}
