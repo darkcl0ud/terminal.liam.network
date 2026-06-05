@@ -11,7 +11,7 @@ RUN ls -la
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -trimpath -o server cmd/sshportfolio/main.go
 
 # ---- Run stage ----
-FROM alpine:latest
+FROM alpine:3.23.4
 
 RUN adduser -D -u 10001 appuser
 
