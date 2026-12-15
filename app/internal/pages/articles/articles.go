@@ -1,11 +1,11 @@
 package articles
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
-	"net/http"
 	"net/url"
 	"strings"
 
@@ -13,7 +13,9 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	"terminal.liam.network/internal/constants"
+	"terminal.liam.network/internal/tools"
 	"terminal.liam.network/internal/types"
+	"terminal.liam.network/internal/validation"
 )
 
 type phase int
@@ -72,11 +74,17 @@ func (m *Model) fetchArticles() error {
 	q.Set("max", "10")
 	articleListLength := len(m.articles)
 	if articleListLength > 0 {
-		q.Set("cursor", m.articles[articleListLength-1].ID)
+		cursor := m.articles[articleListLength-1].ID
+		// The cursor is a previously received article id; validate before it
+		// is placed in a query parameter.
+		if err := validation.ValidateArticleID(cursor); err != nil {
+			return fmt.Errorf("invalid article cursor: %w", err)
+		}
+		q.Set("cursor", cursor)
 	}
 
 	u.RawQuery = q.Encode()
-	resp, err := http.Get(u.String())
+	resp, body, err := tools.GetFromLiamNetwork(context.Background(), u.String())
 	if err != nil {
 		return errors.New("unable to fetch articles")
 	}
@@ -89,12 +97,12 @@ func (m *Model) fetchArticles() error {
 
 	newArticles := fetchArticlesResponse{}
 
-	body, err := io.ReadAll(resp.Body)
+	listBody, err := io.ReadAll(body)
 	if err != nil {
 		return fmt.Errorf("unable to read response body")
 	}
 
-	err = json.Unmarshal(body, &newArticles)
+	err = json.Unmarshal(listBody, &newArticles)
 
 	if err != nil {
 		return fmt.Errorf("unable to unmarshal response body")
